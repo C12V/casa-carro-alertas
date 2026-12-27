@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa &amp; Carro Alertas</title>
+  <link rel="stylesheet" href="css/manutencao.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <div>
+        <h1>Casa &amp; Carro Alertas</h1>
+        <p class="subtitulo">Manutenções, garantias e cuidados com pets em um só painel.</p>
+      </div>
+      <div class="acoes-topo">
+        <button type="button" id="btn-exportar-ics" class="btn btn-primario">Exportar .ics</button>
+        <button type="button" id="btn-exportar-json" class="btn btn-secundario">Backup JSON</button>
+        <label class="btn btn-secundario btn-arquivo">
+          Restaurar JSON
+          <input type="file" id="input-importar-json" accept="application/json,.json" hidden>
+        </label>
+      </div>
+    </header>
+
+    <section class="painel barra-controle" aria-label="Odômetro e resumo">
+      <div class="odometro-box">
+        <label for="input-odometro">Odômetro atual do carro (km)</label>
+        <div class="odometro-linha">
+          <input type="number" id="input-odometro" min="0" max="2000000" step="100" value="48200">
+          <button type="button" id="btn-salvar-odometro" class="btn btn-secundario">Atualizar km</button>
+        </div>
+      </div>
+
+      <div class="resumo-urgencia" id="resumo-urgencia"></div>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-novo">
+      <div class="cabecalho-painel">
+        <h2 id="titulo-novo">Novo lembrete</h2>
+        <div class="modelos-rapidos" id="modelos-rapidos"></div>
+      </div>
+
+      <form id="form-item" class="form-grid">
+        <label>
+          Nome do item
+          <input type="text" id="item-titulo" maxlength="80" required placeholder="Ex.: Troca de óleo">
+        </label>
+        <label>
+          Categoria
+          <select id="item-categoria">
+            <option value="carro">Carro</option>
+            <option value="casa">Casa</option>
+            <option value="garantias">Garantias</option>
+            <option value="pets">Pets</option>
+          </select>
+        </label>
+        <label>
+          Próxima data
+          <input type="date" id="item-data">
+        </label>
+        <label id="campo-km">
+          Próxima km (opcional)
+          <input type="number" id="item-km" min="0" max="2000000" step="500" placeholder="Ex.: 55000">
+        </label>
+        <label class="col-larga">
+          Observações
+          <input type="text" id="item-obs" maxlength="160" placeholder="Oficina, produto ou documento">
+        </label>
+        <div class="form-acoes">
+          <button type="submit" class="btn btn-primario">Adicionar lembrete</button>
+        </div>
+      </form>
+      <p id="mensagem-status" class="mensagem-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="filtros" role="tablist" aria-label="Filtrar por categoria">
+      <button type="button" class="chip ativo" data-filtro="todas">Todas</button>
+      <button type="button" class="chip" data-filtro="carro">Carro</button>
+      <button type="button" class="chip" data-filtro="casa">Casa</button>
+      <button type="button" class="chip" data-filtro="garantias">Garantias</button>
+      <button type="button" class="chip" data-filtro="pets">Pets</button>
+    </section>
+
+    <section class="grade-itens" id="grade-itens" aria-live="polite"></section>
+
+    <section class="painel painel-historico" aria-labelledby="titulo-historico">
+      <div class="cabecalho-painel">
+        <h2 id="titulo-historico">Histórico de serviços realizados</h2>
+        <span id="total-gasto" class="subtitulo-menor">Total registrado: R$ 0,00</span>
+      </div>
+      <div id="lista-historico" class="lista-historico"></div>
+    </section>
+  </main>
+
+  <script src="js/presets.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/ics-export.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
