@@ -49,7 +49,7 @@
     window.AlertasPresets.QUICK_TEMPLATES.forEach((tpl) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "chip";
+      btn.className = "tpl-key";
       btn.textContent = "+ " + tpl.label;
       btn.addEventListener("click", () => {
         itemTitulo.value = tpl.titulo;
@@ -73,15 +73,15 @@
     });
 
     const items = [
-      { cls: "pill-late", text: counts.late + " vencido(s)" },
-      { cls: "pill-warn", text: counts.warn + " próximo(s) (30 dias / 1.000 km)" },
-      { cls: "pill-ok", text: counts.ok + " em dia" }
+      { cls: "stamp-late", text: counts.late + " vencido(s)" },
+      { cls: "stamp-warn", text: counts.warn + " próximo(s) · 30d / 1.000 km" },
+      { cls: "stamp-ok", text: counts.ok + " em dia" }
     ];
 
     const fragment = document.createDocumentFragment();
     items.forEach((entry) => {
       const span = document.createElement("span");
-      span.className = "pill-resumo " + entry.cls;
+      span.className = "stamp " + entry.cls;
       span.textContent = entry.text;
       fragment.append(span);
     });
@@ -153,35 +153,34 @@
     const fragment = document.createDocumentFragment();
     filtered.forEach((item) => {
       const urgency = window.AlertasStorage.computeUrgency(item, state.odometro);
-      const card = document.createElement("article");
-      card.className = "cartao urgencia-" + urgency.level;
+      const row = document.createElement("article");
+      row.className = "registro-linha urgencia-" + urgency.level;
 
-      const top = document.createElement("div");
-      top.className = "cartao-topo";
-      const titleWrap = document.createElement("div");
-      const cat = document.createElement("span");
-      cat.className = "cartao-cat";
-      cat.textContent = window.AlertasPresets.CATEGORIES[item.categoria] || item.categoria;
-      const title = document.createElement("h3");
-      title.className = "cartao-titulo";
-      title.textContent = item.titulo;
-      titleWrap.append(cat, title);
-
+      const statusCol = document.createElement("div");
+      statusCol.className = "registro-status";
       const badge = document.createElement("span");
-      badge.className = "pill-resumo pill-" + urgency.level;
-      badge.textContent = urgency.label;
-      top.append(titleWrap, badge);
+      badge.className = "stamp stamp-" + urgency.level;
+      badge.textContent = urgency.label.toUpperCase();
+      const cat = document.createElement("span");
+      cat.className = "registro-cat";
+      cat.textContent = window.AlertasPresets.CATEGORIES[item.categoria] || item.categoria;
+      statusCol.append(badge, cat);
 
+      const bodyCol = document.createElement("div");
+      bodyCol.className = "registro-corpo";
+      const title = document.createElement("h3");
+      title.className = "registro-titulo";
+      title.textContent = item.titulo;
       const meta = document.createElement("p");
-      meta.className = "cartao-meta";
+      meta.className = "registro-meta";
       meta.textContent = buildMetaText(item, urgency);
-
       const obs = document.createElement("p");
-      obs.className = "cartao-obs";
+      obs.className = "registro-obs";
       obs.textContent = item.obs || "Sem observações.";
+      bodyCol.append(title, meta, obs);
 
       const actions = document.createElement("div");
-      actions.className = "cartao-acoes";
+      actions.className = "registro-acoes";
       const doneBtn = document.createElement("button");
       doneBtn.type = "button";
       doneBtn.className = "btn btn-secundario";
@@ -195,8 +194,8 @@
       delBtn.addEventListener("click", () => removeItem(item.id));
       actions.append(doneBtn, delBtn);
 
-      card.append(top, meta, obs, actions);
-      fragment.append(card);
+      row.append(statusCol, bodyCol, actions);
+      fragment.append(row);
     });
     gradeItens.replaceChildren(fragment);
   }
@@ -275,9 +274,9 @@
     setStatus("Lembrete adicionado.", false);
   });
 
-  document.querySelectorAll(".filtros .chip").forEach((chip) => {
+  document.querySelectorAll(".filtros .filtro-tab").forEach((chip) => {
     chip.addEventListener("click", () => {
-      document.querySelectorAll(".filtros .chip").forEach((c) => c.classList.remove("ativo"));
+      document.querySelectorAll(".filtros .filtro-tab").forEach((c) => c.classList.remove("ativo"));
       chip.classList.add("ativo");
       activeFilter = chip.dataset.filtro || "todas";
       renderItems();
